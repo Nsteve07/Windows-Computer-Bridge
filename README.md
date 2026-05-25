@@ -1,4 +1,20 @@
-﻿# WindowsComputerBridge
+# WindowsComputerBridge
+
+*(English version below / Versión en inglés abajo)*
+
+Versión empaquetada: V 0.0.0.0.30 - Semantic gauntlet and OCR line click
+
+WindowsComputerBridge es un puente de uso de computadora local en Windows para agentes de IA. Expone herramientas de estilo MCP que permiten a un agente observar el escritorio, inspeccionar la automatización de la interfaz de usuario (UI Automation), ejecutar OCR con Windows.Media.Ocr, interactuar con ventanas, enviar entradas de teclado y mouse, controlar navegadores de la familia Chromium a través de CDP, manejar ventanas emergentes y transmitir el estado visual.
+
+Este paquete saneado está preparado para revisión técnica privada y para subirse a GitHub. Se excluyen intencionalmente perfiles específicos del negocio, datos de proveedores, perfiles de navegador, registros (logs), volcados de evidencia, copias de seguridad, cachés, rutas locales privadas y patrones secretos obvios.
+
+WindowsComputerBridge expone intencionalmente potentes capacidades de control de computadoras locales. El proyecto no elimina artificialmente esas capacidades en este paquete. La seguridad se maneja a través de la transparencia, auditabilidad, configuración, documentación y responsabilidad del usuario.
+
+El artefacto compilado se incluye por conveniencia. Para un repositorio público de GitHub, publica los binarios como Lanzamientos (Releases) en lugar de confirmarlos (commit) en el repositorio de origen.
+
+---
+
+*(English Version)*
 
 Version packaged: V 0.0.0.0.30 - Semantic gauntlet and OCR line click
 
