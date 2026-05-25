@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>WCB E5 Notification Permission Fixture</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #f4f7fb;
+      color: #142033;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+    }
+    main {
+      width: min(720px, calc(100vw - 48px));
+      padding: 32px;
+      border-radius: 18px;
+      background: color-mix(in srgb, Canvas 84%, transparent);
+      box-shadow: 0 24px 80px rgba(15, 23, 42, 0.16);
+      border: 1px solid color-mix(in srgb, CanvasText 14%, transparent);
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 28px;
+      letter-spacing: 0;
+    }
+    p {
+      margin: 0 0 20px;
+      line-height: 1.55;
+    }
+    button {
+      min-height: 46px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 12px;
+      background: #2563eb;
+      color: white;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 18px;
+      font-family: Consolas, monospace;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>WCB E5 Notification Permission Fixture</h1>
+    <p>This page intentionally triggers a real browser notification permission prompt. The bridge must detect the browser chrome popup visually and choose the low-risk deny action.</p>
+    <button id="ask">Request notification permission</button>
+    <div id="result">PERMISSION_RESULT:pending</div>
+  </main>
+  <script>
+    const result = document.getElementById("result");
+    document.getElementById("ask").addEventListener("click", async () => {
+      if (!("Notification" in window)) {
+        result.textContent = "PERMISSION_RESULT:unsupported";
+        return;
+      }
+      try {
+        const permission = await Notification.requestPermission();
+        result.textContent = "PERMISSION_RESULT:" + permission;
+      } catch (error) {
+        result.textContent = "PERMISSION_RESULT:error:" + error.message;
+      }
+    });
+  </script>
+</body>
+</html>

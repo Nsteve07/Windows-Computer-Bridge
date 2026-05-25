@@ -1,0 +1,67 @@
+{
+  "name": "InterceptorUI",
+  "phase": "D1",
+  "target": {
+    "process": "InterceptorUI",
+    "title_contains": "InterceptorUI",
+    "spawn": null,
+    "spawn_args": [],
+    "wait_seconds": 3
+  },
+  "confidence_threshold": 0.9,
+  "observe_frames": 20,
+  "frame_delay_seconds": 0.5,
+  "evidence_dir": "evidence/interceptorui_d1",
+  "required_preconditions": [
+    {
+      "name": "status_waiting",
+      "automation_id": "StatusText",
+      "text_contains": "Esperando acción",
+      "required": true
+    },
+    {
+      "name": "files_count_zero",
+      "automation_id": "FilesCount",
+      "text_contains": "0",
+      "required": true
+    },
+    {
+      "name": "registry_count_zero",
+      "automation_id": "RegCount",
+      "text_contains": "0",
+      "required": true
+    }
+  ],
+  "target_selectors": [
+    {
+      "name": "primary_track_button",
+      "automation_id": "TrackButton",
+      "type": "button",
+      "source": "uia",
+      "confidence_threshold": 0.9,
+      "action": "invoke_or_click",
+      "reason": "Botón principal de inicio de rastreo dentro de la ventana InterceptorUI, validado por automation_id y tipo UIA.",
+      "expected_after_action": [
+        "aparece diálogo de selección controlado",
+        "o cambia StatusText",
+        "o aparece una nueva ventana/modal controlada"
+      ],
+      "required": true,
+      "allow_multiple": false
+    }
+  ],
+  "stop_conditions": [
+    "active_window_process != InterceptorUI",
+    "active_window_title !contains InterceptorUI",
+    "unexpected_modal",
+    "unexpected_error_dialog",
+    "target_missing",
+    "target_confidence_below_threshold",
+    "target_bbox_invalid",
+    "target_bbox_outside_active_window",
+    "target_not_enabled",
+    "target_not_visible",
+    "ambiguous_target_selector",
+    "action_budget != 0 in D1"
+  ]
+}

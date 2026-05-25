@@ -1,0 +1,67 @@
+{
+  "name": "SystemWide",
+  "phase": "E0",
+  "mode": "observe_only",
+  "target": {
+    "scope": "desktop",
+    "process": "*",
+    "title_contains": "",
+    "spawn": null,
+    "spawn_args": [],
+    "wait_seconds": 0
+  },
+  "confidence_threshold": 0.85,
+  "observe_frames": 0,
+  "frame_delay_seconds": 0.0,
+  "evidence_dir": "evidence/e0_live_system_wide_eyes",
+  "stream": {
+    "transport": "mjpeg+json",
+    "port": 8765,
+    "fps_options": [5, 15, 30, 60],
+    "default_fps": 15,
+    "semantic_interval_ms": 250,
+    "endpoints": [
+      "/",
+      "/stream",
+      "/stream.mjpg",
+      "/latest-frame",
+      "/semantic-state",
+      "/health"
+    ],
+    "planned_transport": "webrtc_video_track_plus_data_channel"
+  },
+  "semantic_state_required_fields": [
+    "frame_id",
+    "timestamp_utc",
+    "active_window",
+    "screen",
+    "cursor_position",
+    "interactive_elements",
+    "visible_text",
+    "state",
+    "last_action_result",
+    "latency_ms",
+    "semantic_loop"
+  ],
+  "allowed_actions": [],
+  "forbidden_actions": [
+    "click",
+    "double_click",
+    "type",
+    "hotkey",
+    "invoke",
+    "drag",
+    "scroll",
+    "select_file",
+    "accept_uac",
+    "accept_eula"
+  ],
+  "stop_conditions": [
+    "any_action_requested",
+    "unexpected_elevated_prompt",
+    "semantic_loop_failure",
+    "stream_endpoint_unavailable",
+    "latest_frame_unavailable",
+    "semantic_state_stale_too_long"
+  ]
+}

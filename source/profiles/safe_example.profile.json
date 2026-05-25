@@ -1,0 +1,36 @@
+﻿{
+    "name":  "safe_example",
+    "description":  "Example review profile with conservative defaults. Provider-specific profiles are intentionally excluded.",
+    "allowed_processes":  [
+                              "DummyApp",
+                              "notepad",
+                              "msedge",
+                              "chrome"
+                          ],
+    "allowed_actions":  [
+                            "observe",
+                            "ocr",
+                            "uia_read",
+                            "click",
+                            "type",
+                            "hotkey",
+                            "popup.scan",
+                            "popup.auto_interact"
+                        ],
+    "blocked_actions":  [
+                            "payments",
+                            "credential_storage",
+                            "uac_approval",
+                            "shell_execution",
+                            "external_publish",
+                            "delete_files",
+                            "install_extension",
+                            "camera_permission",
+                            "microphone_permission",
+                            "location_permission"
+                        ],
+    "action_budget":  25,
+    "time_budget_minutes":  10,
+    "require_explicit_session":  true,
+    "notes":  "Use as a starting point only. Tighten allowed_processes and allowed_actions for each real task."
+}

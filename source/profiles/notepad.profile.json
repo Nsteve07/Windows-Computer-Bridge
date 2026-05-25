@@ -1,0 +1,44 @@
+{
+  "name": "Notepad",
+  "phase": "C2",
+  "target": {
+    "process": "notepad",
+    "title_contains": "",
+    "spawn": "notepad.exe",
+    "spawn_args": [],
+    "wait_seconds": 2
+  },
+  "confidence_threshold": 0.85,
+  "observe_frames": 10,
+  "frame_delay_seconds": 0.5,
+  "evidence_dir": "evidence/notepad_c2",
+  "required_preconditions": [
+    {
+      "name": "document_surface_present",
+      "type": "document",
+      "text_contains": "Editor de texto",
+      "required": true
+    }
+  ],
+  "target_selectors": [
+    {
+      "name": "document_surface",
+      "type": "document",
+      "text_contains": "Editor de texto",
+      "source": "uia",
+      "confidence_threshold": 0.85,
+      "action": "observe_only",
+      "reason": "Superficie editable de Notepad; C2 debe usarla para comprobar percepción UIA/OCR, no para escribir sin autorización.",
+      "expected_after_action": [
+        "no se ejecuta ninguna acción en C2 observe/dry-run"
+      ],
+      "required": false,
+      "allow_multiple": true
+    }
+  ],
+  "stop_conditions": [
+    "active_window_process != notepad",
+    "unexpected_modal",
+    "action_budget != 0 in C2 dry-run"
+  ]
+}

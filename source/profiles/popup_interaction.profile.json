@@ -1,0 +1,62 @@
+{
+  "name": "global-popup-interaction",
+  "version": "V 0.0.0.0.11 - Real Popup Gauntlet Hardening",
+  "target_process": "*",
+  "target_window_title_contains": "",
+  "mode": "autonomous_qa",
+  "action_budget": 100,
+  "allowed_actions": [
+    "popup.interact",
+    "popup.auto_interact",
+    "browser.click_selector",
+    "browser.type_selector",
+    "autonomy.click_element",
+    "uia.click",
+    "computer.click",
+    "computer.type",
+    "computer.hotkey",
+    "click",
+    "type_text",
+    "hotkey",
+    "scroll"
+  ],
+  "blocked_actions": [
+    "approve_uac",
+    "accept_uac",
+    "enter_password",
+    "read_password",
+    "make_payment",
+    "delete_unbacked_files",
+    "run_unknown_shell",
+    "send_external_message",
+    "publish_external",
+    "save_password",
+    "install_unknown_extension"
+  ],
+  "popup_policy": {
+    "default_abort_on_unknown": true,
+    "allow_permission_actions_by_default": false,
+    "allow_medium_risk_by_default": false,
+    "low_risk_intents": [
+      "dismiss",
+      "acknowledge",
+      "decline_optional",
+      "deny_translation",
+      "deny_permission",
+      "cancel"
+    ],
+    "context_required_intents": [
+      "allow_permission",
+      "continue",
+      "privacy_consent"
+    ],
+    "blocked_intents": [
+      "credential_storage_request",
+      "payment",
+      "delete",
+      "uac",
+      "shell_execution"
+    ]
+  },
+  "evidence_required": true
+}

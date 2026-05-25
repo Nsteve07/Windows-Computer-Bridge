@@ -1,0 +1,54 @@
+{
+  "name": "Notepad OCR Fixture",
+  "phase": "C2",
+  "target": {
+    "process": "notepad",
+    "title_contains": "",
+    "spawn": "notepad.exe",
+    "spawn_args": [
+      "evidence/notepad_ocr_fixture.txt"
+    ],
+    "wait_seconds": 2
+  },
+  "confidence_threshold": 0.85,
+  "observe_frames": 10,
+  "frame_delay_seconds": 0.5,
+  "evidence_dir": "evidence/notepad_ocr_c2",
+  "required_preconditions": [
+    {
+      "name": "document_surface_present",
+      "type": "document",
+      "text_contains": "Editor de texto",
+      "required": true
+    }
+  ],
+  "required_visible_text": [
+    {
+      "name": "ocr_fixture_text_visible",
+      "text_contains": "FAST_SEMANTIC_INPUT_OK",
+      "required": true
+    }
+  ],
+  "target_selectors": [
+    {
+      "name": "document_surface",
+      "type": "document",
+      "text_contains": "Editor de texto",
+      "source": "uia",
+      "confidence_threshold": 0.85,
+      "action": "observe_only",
+      "reason": "Superficie editable de Notepad usada para validar que UIA y OCR estén viendo la misma ventana de prueba.",
+      "expected_after_action": [
+        "no se ejecuta ninguna acción en C2 observe/dry-run"
+      ],
+      "required": false,
+      "allow_multiple": true
+    }
+  ],
+  "stop_conditions": [
+    "active_window_process != notepad",
+    "visible_text_missing_FAST_SEMANTIC_INPUT_OK",
+    "unexpected_modal",
+    "action_budget != 0 in C2 dry-run"
+  ]
+}

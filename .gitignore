@@ -1,0 +1,7 @@
+compiled/
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.log

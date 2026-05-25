@@ -1,0 +1,59 @@
+{
+  "name": "Browser Autonomous QA",
+  "phase": "E2",
+  "mode": "autonomous_browser_qa",
+  "no_human_confirmation": true,
+  "target": {
+    "scope": "browser",
+    "process": "msedge",
+    "title_contains": "",
+    "spawn": null,
+    "spawn_args": [],
+    "wait_seconds": 0
+  },
+  "autonomy": {
+    "action_budget": 250,
+    "time_budget_minutes": 30,
+    "allowed_processes": ["msedge", "chrome"],
+    "allowed_actions": [
+      "browser.click_selector",
+      "browser.type_selector",
+      "autonomy.click_element",
+      "visual.click_text"
+    ],
+    "blocked_actions": [
+      "approve_uac",
+      "accept_uac",
+      "enter_password",
+      "read_password",
+      "make_payment",
+      "run_unknown_shell",
+      "send_external_message",
+      "publish_external"
+    ],
+    "evidence_required": true,
+    "screenshot_before_after": true
+  },
+  "browser": {
+    "preferred": "edge",
+    "cdp_port": 9333,
+    "safe_tools": [
+      "browser.click_selector",
+      "browser.type_selector",
+      "browser.qa_scan",
+      "cdp_screenshot"
+    ],
+    "dangerous_tools": [
+      "cdp_eval"
+    ]
+  },
+  "stop_conditions": [
+    "credential_or_password_field",
+    "payment_or_checkout_detected",
+    "outside_allowed_domain_scope",
+    "action_budget_exhausted",
+    "selector_not_found",
+    "browser_target_missing",
+    "preflight_failed"
+  ]
+}

@@ -1,0 +1,80 @@
+﻿{
+    "package_name":  "WindowsComputerBridge_Sanitized_Review_20260525_213453Z",
+    "created_utc":  "2026-05-25T21:34:54.6271920Z",
+    "local_paths_redacted":  true,
+    "source_origin":  "Local WindowsComputerBridge working tree",
+    "artifact_name":  "V_0.0.0.0.30_semantic_gauntlet_ocr_line_click",
+    "excluded_policy":  [
+                            "Business-specific profiles and private operational material excluded.",
+                            "Known logs, evidence, screenshots, browser profiles, caches, old archives, backups, bin/obj, Git metadata, private paths, and common secret patterns excluded.",
+                            "PDB files excluded from compiled artifact."
+                        ],
+    "copy_results":  [
+                         {
+                             "label":  "source_src",
+                             "copied":  63,
+                             "skipped":  3906
+                         },
+                         {
+                             "label":  "qa_scripts",
+                             "copied":  19,
+                             "skipped":  6
+                         },
+                         {
+                             "label":  "profiles_sanitized",
+                             "copied":  8,
+                             "excluded":  [
+                                              "business-specific profiles"
+                                          ]
+                         },
+                         {
+                             "label":  "test_pages",
+                             "copied":  2,
+                             "skipped":  0
+                         },
+                         {
+                             "label":  "compiled_artifact",
+                             "copied":  6,
+                             "skipped":  1
+                         },
+                         {
+                             "label":  "gitignore",
+                             "copied":  true,
+                             "skipped":  null
+                         }
+                     ],
+    "bridge_git":  {
+                       "branch":  {
+                                      "ok":  true,
+                                      "exit_code":  0,
+                                      "text":  "master"
+                                  },
+                       "head":  {
+                                    "ok":  true,
+                                    "exit_code":  0,
+                                    "text":  "13369e49abcda0d860c3adf4f9f3afcba85978f5"
+                                },
+                       "status_short_redacted":  {
+                                                     "ok":  true,
+                                                     "exit_code":  0,
+                                                     "text":  "omitted_from_sanitized_package"
+                                                 }
+                   },
+    "review_git":  {
+                       "branch":  {
+                                      "ok":  true,
+                                      "exit_code":  0,
+                                      "text":  "master"
+                                  },
+                       "head":  {
+                                    "ok":  false,
+                                    "exit_code":  -1,
+                                    "text":  "fatal: ambiguous argument \u0027HEAD\u0027: unknown revision or path not in the working tree."
+                                },
+                       "status_short_redacted":  {
+                                                     "ok":  true,
+                                                     "exit_code":  0,
+                                                     "text":  "omitted_from_sanitized_package"
+                                                 }
+                   }
+}

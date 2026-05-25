@@ -1,0 +1,61 @@
+{
+  "name": "DummyApp",
+  "phase": "C1",
+  "target": {
+    "process": "DummyApp",
+    "title_contains": "Dummy App for Safe Runner",
+    "spawn": null,
+    "spawn_args": [],
+    "wait_seconds": 2
+  },
+  "confidence_threshold": 0.85,
+  "observe_frames": 10,
+  "frame_delay_seconds": 0.5,
+  "evidence_dir": "evidence/dummyapp_c1",
+  "required_preconditions": [
+    {
+      "name": "input_name_present",
+      "automation_id": "InputName",
+      "type": "edit",
+      "required": true
+    },
+    {
+      "name": "accept_checkbox_present",
+      "automation_id": "AcceptCheckbox",
+      "type": "checkbox",
+      "required": true
+    },
+    {
+      "name": "ready_label_present",
+      "automation_id": "ReadyLabel",
+      "type": "text",
+      "text_contains": "READY",
+      "required": true
+    }
+  ],
+  "target_selectors": [
+    {
+      "name": "next_button",
+      "automation_id": "NextButton",
+      "type": "button",
+      "source": "uia",
+      "confidence_threshold": 0.85,
+      "action": "invoke_or_click",
+      "reason": "Botón Next de la app dummy controlada, usado solo para validar decisión sin ejecutar acción real.",
+      "expected_after_action": [
+        "cambia el estado de la app dummy",
+        "o el runner registra el paso siguiente controlado"
+      ],
+      "required": true,
+      "allow_multiple": false
+    }
+  ],
+  "stop_conditions": [
+    "active_window_process != DummyApp",
+    "unexpected_modal",
+    "target_missing",
+    "target_bbox_invalid",
+    "ambiguous_target_selector",
+    "action_budget != 0 in C1/D1 dry-run"
+  ]
+}
